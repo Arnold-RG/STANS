@@ -1,0 +1,19 @@
+title = "STANS gitleaks config"
+
+[extend]
+useDefault = true
+
+# Browser localStorage key names such as "const KEY = ..." in these two
+# files match the generic-api-key rule by variable name only. They are not
+# credentials. Only those exact lines in those exact files are allowed.
+[allowlist]
+description = "localStorage key names, not secrets"
+condition = "AND"
+paths = [
+  '''^src/data/deskOps\.ts$''',
+  '''^src/lib/live/storage\.ts$''',
+]
+regexTarget = "line"
+regexes = [
+  '''^\s*(export\s+)?const\s+[A-Z_]*KEY\s*=\s*"[^"]*";\s*$''',
+]
